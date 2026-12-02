@@ -47,6 +47,26 @@ namespace SQLitePCL
     public delegate void delegate_function_aggregate_step(sqlite3_context ctx, object user_data, sqlite3_value[] args);
     public delegate void delegate_function_aggregate_final(sqlite3_context ctx, object user_data);
 
+    /// <summary>Receives the native context and a read-only view of the native argument pointers.</summary>
+    /// <remarks>The context and argument pointers are valid only during the callback.</remarks>
+    public delegate void delegate_function_scalar_ptr(IntPtr ctx, object user_data, ReadOnlySpan<IntPtr> args);
+
+    /// <summary>Receives the native context and argument pointers for an aggregate step.</summary>
+    /// <remarks>The context and argument pointers are valid only during the callback.</remarks>
+    public delegate void delegate_function_aggregate_step_ptr(IntPtr ctx, object user_data, ReadOnlySpan<IntPtr> args);
+
+    /// <summary>Finalizes an aggregate using a native context valid only during the callback.</summary>
+    public delegate void delegate_function_aggregate_final_ptr(IntPtr ctx, object user_data);
+
+    /// <summary>Optional provider support for pointer-based SQL function callbacks.</summary>
+    public interface ISQLite3ProviderFunctionPointers
+    {
+        int sqlite3__create_function_with_native_args(sqlite3 db, byte[] name, int nargs, int flags, object user_data,
+            delegate_function_scalar_ptr scalar, delegate_function_aggregate_step_ptr step, delegate_function_aggregate_final_ptr final);
+
+        IntPtr sqlite3_aggregate_context(IntPtr context, int size);
+    }
+
     /// <summary>
     ///
     /// This interface provides core functionality of the SQLite3 API.  It is the

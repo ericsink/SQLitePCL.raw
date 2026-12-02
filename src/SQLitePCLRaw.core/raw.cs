@@ -585,6 +585,34 @@ namespace SQLitePCL
             return sqlite3_create_function(db, name, nArg, 0, v, func_step, func_final);
         }
 
+        private static ISQLite3ProviderFunctionPointers FunctionPointerProvider =>
+            Provider as ISQLite3ProviderFunctionPointers
+            ?? throw new NotSupportedException("The SQLite provider does not support pointer-based SQL functions.");
+
+        /// <summary>Registers a scalar function with a zero-copy view of its native arguments.</summary>
+        /// <remarks>Pass a null callback to remove the function.</remarks>
+        static public int sqlite3__create_function_with_native_args(sqlite3 db, string name, int nArg, int flags, object v, delegate_function_scalar_ptr func)
+        {
+            return FunctionPointerProvider.sqlite3__create_function_with_native_args(db, name.to_utf8_with_z(), nArg, flags, v, func, null, null);
+        }
+
+        /// <summary>Registers an aggregate function with a zero-copy view of its native arguments.</summary>
+        /// <remarks>Pass both callbacks to register the function or two null callbacks to remove it.</remarks>
+        static public int sqlite3__create_function_with_native_args(sqlite3 db, string name, int nArg, int flags, object v, delegate_function_aggregate_step_ptr func_step, delegate_function_aggregate_final_ptr func_final)
+        {
+            return FunctionPointerProvider.sqlite3__create_function_with_native_args(db, name.to_utf8_with_z(), nArg, flags, v, null, func_step, func_final);
+        }
+
+        static public int sqlite3__create_function_with_native_args(sqlite3 db, string name, int nArg, object v, delegate_function_scalar_ptr func)
+        {
+            return sqlite3__create_function_with_native_args(db, name, nArg, 0, v, func);
+        }
+
+        static public int sqlite3__create_function_with_native_args(sqlite3 db, string name, int nArg, object v, delegate_function_aggregate_step_ptr func_step, delegate_function_aggregate_final_ptr func_final)
+        {
+            return sqlite3__create_function_with_native_args(db, name, nArg, 0, v, func_step, func_final);
+        }
+
         static public int sqlite3_db_status(sqlite3 db, int op, out int current, out int highest, int resetFlg)
         {
             return Provider.sqlite3_db_status(db, op, out current, out highest, resetFlg);
@@ -1058,117 +1086,190 @@ namespace SQLitePCL
             return context.user_data;
         }
 
+        /// <summary>Gets SQLite-owned storage for the current aggregate invocation.</summary>
+        /// <remarks>SQLite zero-initializes the storage on first allocation. Pass zero to look up existing storage without allocating it.</remarks>
+        static public IntPtr sqlite3_aggregate_context(IntPtr context, int size)
+        {
+            return FunctionPointerProvider.sqlite3_aggregate_context(context, size);
+        }
+
         static public void sqlite3_result_null(sqlite3_context context)
         {
-            Provider.sqlite3_result_null(context.ptr);
+            sqlite3_result_null(context.ptr);
         }
+
+        static public void sqlite3_result_null(IntPtr context) =>
+            Provider.sqlite3_result_null(context);
 
         static public void sqlite3_result_blob(sqlite3_context context, ReadOnlySpan<byte> val)
         {
-            Provider.sqlite3_result_blob(context.ptr, val);
+            sqlite3_result_blob(context.ptr, val);
         }
+
+        static public void sqlite3_result_blob(IntPtr context, ReadOnlySpan<byte> val) =>
+            Provider.sqlite3_result_blob(context, val);
 
         static public void sqlite3_result_error(sqlite3_context context, ReadOnlySpan<byte> val)
         {
-            Provider.sqlite3_result_error(context.ptr, val);
+            sqlite3_result_error(context.ptr, val);
         }
+
+        static public void sqlite3_result_error(IntPtr context, ReadOnlySpan<byte> val) =>
+            Provider.sqlite3_result_error(context, val);
 
         static public void sqlite3_result_error(sqlite3_context context, utf8z val)
         {
-            Provider.sqlite3_result_error(context.ptr, val);
+            sqlite3_result_error(context.ptr, val);
         }
+
+        static public void sqlite3_result_error(IntPtr context, utf8z val) =>
+            Provider.sqlite3_result_error(context, val);
 
         static public void sqlite3_result_error(sqlite3_context context, string val)
         {
             sqlite3_result_error(context, val.to_utf8z());
         }
 
+        static public void sqlite3_result_error(IntPtr context, string val) =>
+            sqlite3_result_error(context, val.to_utf8z());
+
         static public void sqlite3_result_text(sqlite3_context context, ReadOnlySpan<byte> val)
         {
-            Provider.sqlite3_result_text(context.ptr, val);
+            sqlite3_result_text(context.ptr, val);
         }
+
+        static public void sqlite3_result_text(IntPtr context, ReadOnlySpan<byte> val) =>
+            Provider.sqlite3_result_text(context, val);
 
         static public void sqlite3_result_text(sqlite3_context context, utf8z val)
         {
-            Provider.sqlite3_result_text(context.ptr, val);
+            sqlite3_result_text(context.ptr, val);
         }
+
+        static public void sqlite3_result_text(IntPtr context, utf8z val) =>
+            Provider.sqlite3_result_text(context, val);
 
         static public void sqlite3_result_text(sqlite3_context context, string val)
         {
             sqlite3_result_text(context, val.to_utf8z());
         }
 
+        static public void sqlite3_result_text(IntPtr context, string val) =>
+            sqlite3_result_text(context, val.to_utf8z());
+
         static public void sqlite3_result_double(sqlite3_context context, double val)
         {
-            Provider.sqlite3_result_double(context.ptr, val);
+            sqlite3_result_double(context.ptr, val);
         }
+
+        static public void sqlite3_result_double(IntPtr context, double val) =>
+            Provider.sqlite3_result_double(context, val);
 
         static public void sqlite3_result_int(sqlite3_context context, int val)
         {
-            Provider.sqlite3_result_int(context.ptr, val);
+            sqlite3_result_int(context.ptr, val);
         }
+
+        static public void sqlite3_result_int(IntPtr context, int val) =>
+            Provider.sqlite3_result_int(context, val);
 
         static public void sqlite3_result_int64(sqlite3_context context, long val)
         {
-            Provider.sqlite3_result_int64(context.ptr, val);
+            sqlite3_result_int64(context.ptr, val);
         }
+
+        static public void sqlite3_result_int64(IntPtr context, long val) =>
+            Provider.sqlite3_result_int64(context, val);
 
         static public void sqlite3_result_zeroblob(sqlite3_context context, int n)
         {
-            Provider.sqlite3_result_zeroblob(context.ptr, n);
+            sqlite3_result_zeroblob(context.ptr, n);
         }
+
+        static public void sqlite3_result_zeroblob(IntPtr context, int n) =>
+            Provider.sqlite3_result_zeroblob(context, n);
 
         // TODO sqlite3_result_value
 
         static public void sqlite3_result_error_toobig(sqlite3_context context)
         {
-            Provider.sqlite3_result_error_toobig(context.ptr);
+            sqlite3_result_error_toobig(context.ptr);
         }
+
+        static public void sqlite3_result_error_toobig(IntPtr context) =>
+            Provider.sqlite3_result_error_toobig(context);
 
         static public void sqlite3_result_error_nomem(sqlite3_context context)
         {
-            Provider.sqlite3_result_error_nomem(context.ptr);
+            sqlite3_result_error_nomem(context.ptr);
         }
+
+        static public void sqlite3_result_error_nomem(IntPtr context) =>
+            Provider.sqlite3_result_error_nomem(context);
 
         static public void sqlite3_result_error_code(sqlite3_context context, int code)
         {
-            Provider.sqlite3_result_error_code(context.ptr, code);
+            sqlite3_result_error_code(context.ptr, code);
         }
+
+        static public void sqlite3_result_error_code(IntPtr context, int code) =>
+            Provider.sqlite3_result_error_code(context, code);
 
         static public ReadOnlySpan<byte> sqlite3_value_blob(sqlite3_value val)
         {
-            return Provider.sqlite3_value_blob(val.ptr);
+            return sqlite3_value_blob(val.ptr);
         }
+
+        static public ReadOnlySpan<byte> sqlite3_value_blob(IntPtr val) =>
+            Provider.sqlite3_value_blob(val);
 
         static public int sqlite3_value_bytes(sqlite3_value val)
         {
-            return Provider.sqlite3_value_bytes(val.ptr);
+            return sqlite3_value_bytes(val.ptr);
         }
+
+        static public int sqlite3_value_bytes(IntPtr val) =>
+            Provider.sqlite3_value_bytes(val);
 
         static public double sqlite3_value_double(sqlite3_value val)
         {
-            return Provider.sqlite3_value_double(val.ptr);
+            return sqlite3_value_double(val.ptr);
         }
+
+        static public double sqlite3_value_double(IntPtr val) =>
+            Provider.sqlite3_value_double(val);
 
         static public int sqlite3_value_int(sqlite3_value val)
         {
-            return Provider.sqlite3_value_int(val.ptr);
+            return sqlite3_value_int(val.ptr);
         }
+
+        static public int sqlite3_value_int(IntPtr val) =>
+            Provider.sqlite3_value_int(val);
 
         static public long sqlite3_value_int64(sqlite3_value val)
         {
-            return Provider.sqlite3_value_int64(val.ptr);
+            return sqlite3_value_int64(val.ptr);
         }
+
+        static public long sqlite3_value_int64(IntPtr val) =>
+            Provider.sqlite3_value_int64(val);
 
         static public int sqlite3_value_type(sqlite3_value val)
         {
-            return Provider.sqlite3_value_type(val.ptr);
+            return sqlite3_value_type(val.ptr);
         }
+
+        static public int sqlite3_value_type(IntPtr val) =>
+            Provider.sqlite3_value_type(val);
 
         static public utf8z sqlite3_value_text(sqlite3_value val)
         {
-            return Provider.sqlite3_value_text(val.ptr);
+            return sqlite3_value_text(val.ptr);
         }
+
+        static public utf8z sqlite3_value_text(IntPtr val) =>
+            Provider.sqlite3_value_text(val);
 
         static public int sqlite3_bind_blob(sqlite3_stmt stmt, int index, ReadOnlySpan<byte> blob)
         {

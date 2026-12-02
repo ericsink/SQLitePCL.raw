@@ -569,47 +569,52 @@ namespace SQLitePCL
             }
         }
 
-        public void call_scalar(IntPtr context, int num_args, IntPtr argsptr)
+        public unsafe void call_scalar(IntPtr context, int num_args, IntPtr argsptr)
         {
-            scalar_sqlite3_context ctx = new scalar_sqlite3_context(context, _user_data);
-
-            sqlite3_value[] a = new sqlite3_value[num_args];
-            // TODO warning on the following line.  SizeOf(Type) replaced in .NET 4.5.1 with SizeOf<T>()
-            int ptr_size = Marshal.SizeOf(typeof(IntPtr));
-            for (int i = 0; i < num_args; i++)
-            {
-                IntPtr vp = Marshal.ReadIntPtr(argsptr, i * ptr_size);
-                a[i] = new sqlite3_value(vp);
-            }
-
-            _func_scalar(ctx, _user_data, a);
+            call_scalar(context, new ReadOnlySpan<IntPtr>(argsptr.ToPointer(), num_args));
         }
 
-        public void call_step(IntPtr context, IntPtr agg_context, int num_args, IntPtr argsptr)
+        public void call_scalar(IntPtr context, ReadOnlySpan<IntPtr> args)
+        {
+            scalar_sqlite3_context ctx = new scalar_sqlite3_context(context, _user_data);
+            _func_scalar(ctx, _user_data, wrap_args(args));
+        }
+
+        public unsafe void call_step(IntPtr context, IntPtr agg_context, int num_args, IntPtr argsptr)
+        {
+            call_step(context, agg_context, new ReadOnlySpan<IntPtr>(argsptr.ToPointer(), num_args));
+        }
+
+        public void call_step(IntPtr context, IntPtr agg_context, ReadOnlySpan<IntPtr> args)
         {
             sqlite3_context ctx = get_context(context, agg_context);
+            _func_step(ctx, _user_data, wrap_args(args));
+        }
 
-            sqlite3_value[] a = new sqlite3_value[num_args];
-            // TODO warning on the following line.  SizeOf(Type) replaced in .NET 4.5.1 with SizeOf<T>()
-            int ptr_size = Marshal.SizeOf(typeof(IntPtr));
-            for (int i = 0; i < num_args; i++)
+        private static sqlite3_value[] wrap_args(ReadOnlySpan<IntPtr> args)
+        {
+            var values = new sqlite3_value[args.Length];
+            for (int i = 0; i < args.Length; i++)
             {
-                IntPtr vp = Marshal.ReadIntPtr(argsptr, i * ptr_size);
-                a[i] = new sqlite3_value(vp);
+                values[i] = new sqlite3_value(args[i]);
             }
-
-            _func_step(ctx, _user_data, a);
+            return values;
         }
 
         public void call_final(IntPtr context, IntPtr agg_context)
         {
             sqlite3_context ctx = get_context(context, agg_context);
 
-            _func_final(ctx, _user_data);
-
-            IntPtr c = Marshal.ReadIntPtr(agg_context);
-            GCHandle h = (GCHandle)c;
-            h.Free();
+            try
+            {
+                _func_final(ctx, _user_data);
+            }
+            finally
+            {
+                GCHandle h = (GCHandle)Marshal.ReadIntPtr(agg_context);
+                h.Free();
+                Marshal.WriteIntPtr(agg_context, IntPtr.Zero);
+            }
         }
 
     }

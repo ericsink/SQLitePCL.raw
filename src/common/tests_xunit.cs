@@ -3059,6 +3059,75 @@ namespace SQLitePCL.Tests
         }
     }
 
+    [Collection("Init")]
+    public class class_test_functions_with_native_args
+    {
+        [Fact]
+        public void test_scalar_function_with_native_args()
+        {
+            using (sqlite3 db = ugly.open(":memory:"))
+            {
+                Assert.Equal(raw.SQLITE_OK, raw.sqlite3__create_function_with_native_args(db, "sum_args", -1, raw.SQLITE_DETERMINISTIC, 10,
+                    (ctx, user_data, args) =>
+                    {
+                        long sum = (int)user_data;
+                        foreach (IntPtr arg in args)
+                        {
+                            sum += raw.sqlite3_value_int64(arg);
+                        }
+                        raw.sqlite3_result_int64(ctx, sum);
+                    }));
+
+                GC.Collect();
+                Assert.Equal(10L, db.query_scalar<long>("SELECT sum_args();"));
+                Assert.Equal(17L, db.query_scalar<long>("SELECT sum_args(2, NULL, 5);"));
+
+                using (sqlite3_stmt stmt = db.prepare("SELECT sum_args(2) UNION ALL SELECT sum_args(3);"))
+                {
+                    Assert.Equal(raw.SQLITE_ROW, raw.sqlite3_step(stmt));
+                    Assert.Equal(raw.SQLITE_BUSY, raw.sqlite3_create_function(db, "sum_args", -1, null,
+                        (ctx, user_data, args) => raw.sqlite3_result_int(ctx, -1)));
+                    Assert.Equal(raw.SQLITE_ROW, raw.sqlite3_step(stmt));
+                    Assert.Equal(13L, raw.sqlite3_column_int64(stmt, 0));
+                }
+
+                Assert.Equal(raw.SQLITE_OK, raw.sqlite3_create_function(db, "sum_args", -1, 20,
+                    (ctx, user_data, args) => raw.sqlite3_result_int(ctx, (int)user_data + raw.sqlite3_value_int(args[0]))));
+                Assert.Equal(22L, db.query_scalar<long>("SELECT sum_args(2);"));
+                Assert.Equal(raw.SQLITE_OK, raw.sqlite3__create_function_with_native_args(db, "sum_args", -1, null, null));
+                Assert.Equal(raw.SQLITE_ERROR, raw.sqlite3_prepare_v2(db, "SELECT sum_args(2);", out var removed));
+                removed?.Dispose();
+            }
+        }
+
+        [Fact]
+        public void test_aggregate_function_with_native_args()
+        {
+            using (sqlite3 db = ugly.open(":memory:"))
+            {
+                Assert.Equal(raw.SQLITE_OK, raw.sqlite3__create_function_with_native_args(db, "sum_args", 1, 10L,
+                    (ctx, user_data, args) =>
+                    {
+                        IntPtr storage = raw.sqlite3_aggregate_context(ctx, sizeof(long));
+                        Assert.True(storage != IntPtr.Zero);
+                        Marshal.WriteInt64(storage, Marshal.ReadInt64(storage) + raw.sqlite3_value_int64(args[0]));
+                    },
+                    (ctx, user_data) =>
+                    {
+                        IntPtr storage = raw.sqlite3_aggregate_context(ctx, 0);
+                        long sum = storage == IntPtr.Zero ? 0 : Marshal.ReadInt64(storage);
+                        raw.sqlite3_result_int64(ctx, sum + (long)user_data);
+                    }));
+
+                db.exec("CREATE TABLE numbers (grp, value);");
+                db.exec("INSERT INTO numbers VALUES (1, 2), (1, 3), (2, 7);");
+                Assert.Equal(15L, db.query_scalar<long>("SELECT sum_args(value) FROM numbers WHERE grp = 1;"));
+                Assert.Equal(32L, db.query_scalar<long>("SELECT sum(total) FROM (SELECT sum_args(value) AS total FROM numbers GROUP BY grp);"));
+                Assert.Equal(10L, db.query_scalar<long>("SELECT sum_args(value) FROM numbers WHERE 0;"));
+            }
+        }
+    }
+
     [Order(0)]
     public class class_test_sqlite3_config
     {

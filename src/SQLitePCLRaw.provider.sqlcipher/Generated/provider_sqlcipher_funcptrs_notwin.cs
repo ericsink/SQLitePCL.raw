@@ -33,7 +33,7 @@ namespace SQLitePCL
 	using System.Text;
 
 	[Preserve(AllMembers = true)]
-    public sealed class SQLite3Provider_sqlcipher : ISQLite3Provider
+    public sealed class SQLite3Provider_sqlcipher : ISQLite3Provider, ISQLite3ProviderFunctionPointers
     {
 		const CallingConvention CALLING_CONVENTION = CallingConvention.Cdecl;
 
@@ -667,45 +667,150 @@ namespace SQLitePCL
         // Passing a callback into SQLite is tricky.  See comments near commit_hook
         // implementation in pinvoke/SQLite3Provider.cs
 
-        [UnmanagedCallersOnly (CallConvs = new[] { typeof(CallConvCdecl) })]
-        static void scalar_function_hook_bridge_impl(IntPtr context, int num_args, IntPtr argsptr)
+        private sealed class function_callbacks
         {
-            IntPtr p = NativeMethods.sqlite3_user_data(context);
-            function_hook_info hi = function_hook_info.from_ptr(p);
-            hi.call_scalar(context, num_args, argsptr);
+            internal readonly delegate_function_scalar_ptr scalar;
+            internal readonly delegate_function_aggregate_step_ptr step;
+            internal readonly delegate_function_aggregate_final_ptr final;
+            internal readonly object user_data;
+
+            internal function_callbacks(delegate_function_scalar_ptr scalar, delegate_function_aggregate_step_ptr step,
+                delegate_function_aggregate_final_ptr final, object user_data)
+            {
+                this.scalar = scalar;
+                this.step = step;
+                this.final = final;
+                this.user_data = user_data;
+            }
         }
 
-        
-
-        unsafe int ISQLite3Provider.sqlite3_create_function(sqlite3 db, byte[] name, int nargs, int flags, object v, delegate_function_scalar func)
+        private static function_callbacks get_function_callbacks(IntPtr context)
         {
-			var info = get_hooks(db);
-            if (info.RemoveScalarFunction(name, nargs))
+            return (function_callbacks)GCHandle.FromIntPtr(NativeMethods.sqlite3_user_data(context)).Target;
+        }
+
+        [UnmanagedCallersOnly (CallConvs = new[] { typeof(CallConvCdecl) })]
+        static unsafe void scalar_function_hook_bridge_impl(IntPtr context, int num_args, IntPtr argsptr)
+        {
+            var callbacks = get_function_callbacks(context);
+            callbacks.scalar(context, callbacks.user_data, new ReadOnlySpan<IntPtr>(argsptr.ToPointer(), num_args));
+        }
+
+        [UnmanagedCallersOnly (CallConvs = new[] { typeof(CallConvCdecl) })]
+        static unsafe void agg_function_step_hook_bridge_impl(IntPtr context, int num_args, IntPtr argsptr)
+        {
+            var callbacks = get_function_callbacks(context);
+            callbacks.step(context, callbacks.user_data, new ReadOnlySpan<IntPtr>(argsptr.ToPointer(), num_args));
+        }
+
+        [UnmanagedCallersOnly (CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void agg_function_final_hook_bridge_impl(IntPtr context)
+        {
+            var callbacks = get_function_callbacks(context);
+            callbacks.final(context, callbacks.user_data);
+        }
+
+        [UnmanagedCallersOnly (CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void destroy_hook_bridge_impl(IntPtr p)
+        {
+            GCHandle.FromIntPtr(p).Free();
+        }
+
+
+        int ISQLite3ProviderFunctionPointers.sqlite3__create_function_with_native_args(
+            sqlite3 db, byte[] name, int nargs, int flags, object user_data, delegate_function_scalar_ptr scalar,
+            delegate_function_aggregate_step_ptr step, delegate_function_aggregate_final_ptr final)
+        {
+            if ((step == null) != (final == null) || (scalar != null && step != null))
             {
-                // TODO maybe turn off the hook here, for now
+                return raw.SQLITE_MISUSE;
+            }
+            return create_function(db, name, nargs, flags, user_data, scalar, step, final);
+        }
+
+        IntPtr ISQLite3ProviderFunctionPointers.sqlite3_aggregate_context(IntPtr context, int size)
+        {
+            return NativeMethods.sqlite3_aggregate_context(context, size);
+        }
+
+        private unsafe int create_function(
+            sqlite3 db, byte[] name, int nargs, int flags, object user_data, delegate_function_scalar_ptr scalar,
+            delegate_function_aggregate_step_ptr step, delegate_function_aggregate_final_ptr final)
+        {
+            var encoding = raw.SQLITE_UTF8 | flags;
+            if (scalar == null && step == null)
+            {
+                return NativeMethods.sqlite3_create_function_v2(db, name, nargs, encoding, IntPtr.Zero,
+                    IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
             }
 
-            // 1 is SQLITE_UTF8
-			int arg4 = 1 | flags;
-			delegate* unmanaged[Cdecl] <IntPtr, int, IntPtr, void> cb;
-			function_hook_info hi;
-            if (func != null)
+            delegate* unmanaged[Cdecl] <IntPtr, int, IntPtr, void> xFunc = scalar == null ? null : &scalar_function_hook_bridge_impl;
+            delegate* unmanaged[Cdecl] <IntPtr, int, IntPtr, void> xStep = step == null ? null : &agg_function_step_hook_bridge_impl;
+            delegate* unmanaged[Cdecl] <IntPtr, void> xFinal = final == null ? null : &agg_function_final_hook_bridge_impl;
+            delegate* unmanaged[Cdecl] <IntPtr, void> xDestroy = &destroy_hook_bridge_impl;
+            var handle = GCHandle.Alloc(new function_callbacks(scalar, step, final, user_data));
+
+            try
             {
-				cb = &scalar_function_hook_bridge_impl;
-                hi = new function_hook_info(func, v);
+                // SQLite owns the handle once called and runs xDestroy even on failure.
+                return NativeMethods.sqlite3_create_function_v2(db, name, nargs, encoding, GCHandle.ToIntPtr(handle),
+                    (IntPtr) xFunc, (IntPtr) xStep, (IntPtr) xFinal, (IntPtr) xDestroy);
             }
-            else
+            catch
             {
-				cb = null;
-				hi = null;
+                // The native call could not be made, so ownership did not transfer.
+                handle.Free();
+                throw;
             }
-			var h = new hook_handle(hi);
-			int rc = NativeMethods.sqlite3_create_function_v2(db, name, nargs, arg4, h, (IntPtr) cb, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
-			if ((rc == 0) && (cb != null))
-			{
-                info.AddScalarFunction(name, nargs, h.ForDispose());
-			}
-			return rc;
+        }
+
+        int ISQLite3Provider.sqlite3_create_function(sqlite3 db, byte[] name, int nargs, int flags, object v, delegate_function_scalar func)
+        {
+            if (func == null)
+            {
+                return create_function(db, name, nargs, flags, null, null, null, null);
+            }
+
+            var legacy = new function_hook_info(func, v);
+            return create_function(db, name, nargs, flags, null,
+                (context, _, args) => legacy.call_scalar(context, args), null, null);
+        }
+
+        int ISQLite3Provider.sqlite3_create_function(sqlite3 db, byte[] name, int nargs, int flags, object v, delegate_function_aggregate_step func_step, delegate_function_aggregate_final func_final)
+        {
+            if (func_step == null)
+            {
+                return create_function(db, name, nargs, flags, null, null, null, null);
+            }
+            if (func_final == null)
+            {
+                return raw.SQLITE_MISUSE;
+            }
+
+            var legacy = new function_hook_info(func_step, func_final, v);
+            return create_function(db, name, nargs, flags, null, null, step, final);
+
+            void step(IntPtr context, object _, ReadOnlySpan<IntPtr> args)
+            {
+                var storage = NativeMethods.sqlite3_aggregate_context(context, IntPtr.Size);
+                if (storage == IntPtr.Zero)
+                {
+                    NativeMethods.sqlite3_result_error_nomem(context);
+                    return;
+                }
+                legacy.call_step(context, storage, args);
+            }
+
+            void final(IntPtr context, object _)
+            {
+                var storage = NativeMethods.sqlite3_aggregate_context(context, IntPtr.Size);
+                if (storage == IntPtr.Zero)
+                {
+                    NativeMethods.sqlite3_result_error_nomem(context);
+                    return;
+                }
+                legacy.call_final(context, storage);
+            }
         }
 
         // ----------------------------------------------------------------
@@ -754,71 +859,6 @@ namespace SQLitePCL
             {
                 NativeMethods.sqlite3_log(errcode, p);
             }
-        }
-
-        // ----------------------------------------------------------------
-
-        // Passing a callback into SQLite is tricky.  See comments near commit_hook
-        // implementation in pinvoke/SQLite3Provider.cs
-
-        [UnmanagedCallersOnly (CallConvs = new[] { typeof(CallConvCdecl) })]
-        static void agg_function_step_hook_bridge_impl(IntPtr context, int num_args, IntPtr argsptr)
-        {
-            IntPtr agg = NativeMethods.sqlite3_aggregate_context(context, 8);
-            // TODO error check agg nomem
-
-            IntPtr p = NativeMethods.sqlite3_user_data(context);
-            function_hook_info hi = function_hook_info.from_ptr(p);
-            hi.call_step(context, agg, num_args, argsptr);
-        }
-
-        [UnmanagedCallersOnly (CallConvs = new[] { typeof(CallConvCdecl) })]
-        static void agg_function_final_hook_bridge_impl(IntPtr context)
-        {
-            IntPtr agg = NativeMethods.sqlite3_aggregate_context(context, 8);
-            // TODO error check agg nomem
-
-            IntPtr p = NativeMethods.sqlite3_user_data(context);
-            function_hook_info hi = function_hook_info.from_ptr(p);
-            hi.call_final(context, agg);
-        }
-
-        
-        
-
-        unsafe int ISQLite3Provider.sqlite3_create_function(sqlite3 db, byte[] name, int nargs, int flags, object v, delegate_function_aggregate_step func_step, delegate_function_aggregate_final func_final)
-        {
-			var info = get_hooks(db);
-            if (info.RemoveAggFunction(name, nargs))
-            {
-                // TODO maybe turn off the hook here, for now
-            }
-
-            // 1 is SQLITE_UTF8
-			int arg4 = 1 | flags;
-			delegate* unmanaged[Cdecl] <IntPtr, int, IntPtr, void> cb_step;
-			delegate* unmanaged[Cdecl] <IntPtr, void> cb_final;
-			function_hook_info hi;
-            if (func_step != null)
-            {
-                // TODO both func_step and func_final must be non-null
-				cb_step = &agg_function_step_hook_bridge_impl;
-				cb_final = &agg_function_final_hook_bridge_impl;
-                hi = new function_hook_info(func_step, func_final, v);
-            }
-            else
-            {
-				cb_step = null;
-				cb_final = null;
-				hi = null;
-            }
-			var h = new hook_handle(hi);
-			int rc = NativeMethods.sqlite3_create_function_v2(db, name, nargs, arg4, h, IntPtr.Zero, (IntPtr) cb_step, (IntPtr) cb_final, IntPtr.Zero);
-			if ((rc == 0) && (cb_step != null))
-			{
-                info.AddAggFunction(name, nargs, h.ForDispose());
-			}
-			return rc;
         }
 
         // ----------------------------------------------------------------
@@ -2000,7 +2040,7 @@ namespace SQLitePCL
 		public static extern unsafe int sqlite3_set_authorizer(sqlite3 db, IntPtr cb, hook_handle pvUser);
 
 		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_create_function_v2(sqlite3 db, byte[] strName, int nArgs, int nType, hook_handle pvUser, IntPtr func, IntPtr fstep, IntPtr ffinal, IntPtr fdestroy);
+		public static extern unsafe int sqlite3_create_function_v2(sqlite3 db, byte[] strName, int nArgs, int nType, IntPtr pvUser, IntPtr func, IntPtr fstep, IntPtr ffinal, IntPtr fdestroy);
 
 		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
 		public static extern unsafe int sqlite3_keyword_count();
