@@ -29,7 +29,15 @@ namespace SQLitePCL
     using System.Collections.Concurrent;
     using System.Runtime.InteropServices;
     using System.Threading;
+#if NET7_0_OR_GREATER
+    using System.ComponentModel;
+    using System.Runtime.CompilerServices;
+    using System.Runtime.InteropServices.Marshalling;
+#endif
 
+#if NET7_0_OR_GREATER
+    [NativeMarshalling(typeof(SQLite3HandleMarshaller))]
+#endif
     public class sqlite3_backup : SafeHandle
     {
         sqlite3_backup() : base(IntPtr.Zero, true)
@@ -131,6 +139,9 @@ namespace SQLitePCL
         internal IntPtr ptr => _p;
     }
 
+#if NET7_0_OR_GREATER
+    [NativeMarshalling(typeof(SQLite3HandleMarshaller))]
+#endif
     public class sqlite3_blob : SafeHandle
     {
         sqlite3_blob() : base(IntPtr.Zero, true)
@@ -163,6 +174,9 @@ namespace SQLitePCL
         }
     }
 
+#if NET7_0_OR_GREATER
+    [NativeMarshalling(typeof(SQLite3HandleMarshaller))]
+#endif
     public class sqlite3_snapshot : SafeHandle
     {
         sqlite3_snapshot() : base(IntPtr.Zero, true)
@@ -193,6 +207,9 @@ namespace SQLitePCL
         }
     }
 
+#if NET7_0_OR_GREATER
+    [NativeMarshalling(typeof(SQLite3HandleMarshaller))]
+#endif
     public class sqlite3_stmt : SafeHandle
     {
         private sqlite3 _db;
@@ -249,6 +266,9 @@ namespace SQLitePCL
         }
     }
 
+#if NET7_0_OR_GREATER
+    [NativeMarshalling(typeof(SQLite3HandleMarshaller))]
+#endif
     public class sqlite3 : SafeHandle
     {
         sqlite3() : base(IntPtr.Zero, true)
@@ -374,5 +394,55 @@ namespace SQLitePCL
         }
 
     }
+
+#if NET7_0_OR_GREATER
+    // [LibraryImport] marshalling for the handle types above, matching the [DllImport]
+    // marshalling they had before: a null input handle throws ArgumentNullException
+    // (LibraryImport's default would throw NullReferenceException), and output handles
+    // are created through From() because their constructors are private.
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [CustomMarshaller(typeof(sqlite3_backup), MarshalMode.ManagedToUnmanagedIn, typeof(HandleIn))]
+    [CustomMarshaller(typeof(sqlite3_backup), MarshalMode.ManagedToUnmanagedOut, typeof(BackupOut))]
+    [CustomMarshaller(typeof(sqlite3_blob), MarshalMode.ManagedToUnmanagedIn, typeof(HandleIn))]
+    [CustomMarshaller(typeof(sqlite3_blob), MarshalMode.ManagedToUnmanagedOut, typeof(BlobOut))]
+    [CustomMarshaller(typeof(sqlite3_snapshot), MarshalMode.ManagedToUnmanagedIn, typeof(HandleIn))]
+    [CustomMarshaller(typeof(sqlite3_stmt), MarshalMode.ManagedToUnmanagedIn, typeof(HandleIn))]
+    [CustomMarshaller(typeof(sqlite3), MarshalMode.ManagedToUnmanagedIn, typeof(HandleIn))]
+    public static class SQLite3HandleMarshaller
+    {
+        public struct HandleIn
+        {
+            private SafeHandleMarshaller<SafeHandle>.ManagedToUnmanagedIn _marshaller;
+
+            public void FromManaged(sqlite3_backup handle) => FromManagedCore(handle);
+            public void FromManaged(sqlite3_blob handle) => FromManagedCore(handle);
+            public void FromManaged(sqlite3_snapshot handle) => FromManagedCore(handle);
+            public void FromManaged(sqlite3_stmt handle) => FromManagedCore(handle);
+            public void FromManaged(sqlite3 handle) => FromManagedCore(handle);
+
+            public IntPtr ToUnmanaged() => _marshaller.ToUnmanaged();
+
+            public void Free() => _marshaller.Free();
+
+            // Inlined so that ReadyToRun-compiled P/Invokes don't need a separately compiled body for it.
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            private void FromManagedCore(SafeHandle handle)
+            {
+                ArgumentNullException.ThrowIfNull(handle, "pHandle");
+                _marshaller.FromManaged(handle);
+            }
+        }
+
+        public static class BackupOut
+        {
+            public static sqlite3_backup ConvertToManaged(IntPtr handle) => sqlite3_backup.From(handle);
+        }
+
+        public static class BlobOut
+        {
+            public static sqlite3_blob ConvertToManaged(IntPtr handle) => sqlite3_blob.From(handle);
+        }
+    }
+#endif
 }
 

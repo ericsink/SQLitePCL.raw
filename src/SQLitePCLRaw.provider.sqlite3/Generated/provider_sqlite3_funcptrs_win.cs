@@ -33,7 +33,7 @@ namespace SQLitePCL
 	using System.Text;
 
 	[Preserve(AllMembers = true)]
-    public sealed class SQLite3Provider_sqlite3 : ISQLite3Provider, ISQLite3ProviderFunctionPointers
+    public sealed partial class SQLite3Provider_sqlite3 : ISQLite3Provider, ISQLite3ProviderFunctionPointers
     {
 		const CallingConvention CALLING_CONVENTION = CallingConvention.Cdecl;
 
@@ -1582,459 +1582,459 @@ namespace SQLitePCL
             }
         }
 
-	static class NativeMethods
+	static partial class NativeMethods
 	{
         private const string SQLITE_DLL = "sqlite3";
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_close(IntPtr db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_close(IntPtr db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_close_v2(IntPtr db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_close_v2(IntPtr db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_enable_shared_cache(int enable);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_enable_shared_cache(int enable);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_interrupt(sqlite3 db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_interrupt(sqlite3 db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_finalize(IntPtr stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_finalize(IntPtr stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_reset(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_reset(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_clear_bindings(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_clear_bindings(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_stmt_status(sqlite3_stmt stm, int op, int resetFlg);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_stmt_status(sqlite3_stmt stm, int op, int resetFlg);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_bind_parameter_name(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_bind_parameter_name(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_column_database_name(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_column_database_name(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_column_decltype(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_column_decltype(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_column_name(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_column_name(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_column_origin_name(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_column_origin_name(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_column_table_name(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_column_table_name(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_column_text(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_column_text(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_errmsg(sqlite3 db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_errmsg(sqlite3 db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_db_readonly(sqlite3 db, byte* dbName);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_db_readonly(sqlite3 db, byte* dbName);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_db_filename(sqlite3 db, byte* att);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_db_filename(sqlite3 db, byte* att);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_prepare_v2(sqlite3 db, byte* pSql, int nBytes, out IntPtr stmt, out byte* ptrRemain);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_prepare_v2(sqlite3 db, byte* pSql, int nBytes, out IntPtr stmt, out byte* ptrRemain);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_prepare_v3(sqlite3 db, byte* pSql, int nBytes, uint flags, out IntPtr stmt, out byte* ptrRemain);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_prepare_v3(sqlite3 db, byte* pSql, int nBytes, uint flags, out IntPtr stmt, out byte* ptrRemain);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_db_status(sqlite3 db, int op, out int current, out int highest, int resetFlg);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_db_status(sqlite3 db, int op, out int current, out int highest, int resetFlg);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_complete(byte* pSql);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_complete(byte* pSql);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_compileoption_used(byte* pSql);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_compileoption_used(byte* pSql);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_compileoption_get(int n);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_compileoption_get(int n);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_table_column_metadata(sqlite3 db, byte* dbName, byte* tblName, byte* colName, out byte* ptrDataType, out byte* ptrCollSeq, out int notNull, out int primaryKey, out int autoInc);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_table_column_metadata(sqlite3 db, byte* dbName, byte* tblName, byte* colName, out byte* ptrDataType, out byte* ptrCollSeq, out int notNull, out int primaryKey, out int autoInc);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_value_text(IntPtr p);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_value_text(IntPtr p);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_enable_load_extension(sqlite3 db, int enable);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_enable_load_extension(sqlite3 db, int enable);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_load_extension(sqlite3 db, byte* zFile, byte* zProc, out byte* pzErrMsg);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_load_extension(sqlite3 db, byte* zFile, byte* zProc, out byte* pzErrMsg);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_limit(sqlite3 db, int id, int newVal);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_limit(sqlite3 db, int id, int newVal);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_initialize();
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_initialize();
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_shutdown();
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_shutdown();
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_libversion();
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_libversion();
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_libversion_number();
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_libversion_number();
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_threadsafe();
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_threadsafe();
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_sourceid();
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_sourceid();
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_malloc(int n);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_malloc(int n);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_malloc64(long n);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_malloc64(long n);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_realloc(IntPtr p, int n);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_realloc(IntPtr p, int n);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_free(IntPtr p);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_free(IntPtr p);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_stricmp(IntPtr p, IntPtr q);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_stricmp(IntPtr p, IntPtr q);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_strnicmp(IntPtr p, IntPtr q, int n);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_strnicmp(IntPtr p, IntPtr q, int n);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_open(byte* filename, out IntPtr db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_open(byte* filename, out IntPtr db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_open_v2(byte* filename, out IntPtr db, int flags, byte* vfs);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_open_v2(byte* filename, out IntPtr db, int flags, byte* vfs);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_vfs_find(byte* vfs);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_vfs_find(byte* vfs);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe long sqlite3_last_insert_rowid(sqlite3 db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial long sqlite3_last_insert_rowid(sqlite3 db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_changes(sqlite3 db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_changes(sqlite3 db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_total_changes(sqlite3 db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_total_changes(sqlite3 db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe long sqlite3_memory_used();
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial long sqlite3_memory_used();
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe long sqlite3_memory_highwater(int resetFlag);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial long sqlite3_memory_highwater(int resetFlag);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe long sqlite3_soft_heap_limit64(long n);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial long sqlite3_soft_heap_limit64(long n);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe long sqlite3_hard_heap_limit64(long n);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial long sqlite3_hard_heap_limit64(long n);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_status(int op, out int current, out int highwater, int resetFlag);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_status(int op, out int current, out int highwater, int resetFlag);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_busy_timeout(sqlite3 db, int ms);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_busy_timeout(sqlite3 db, int ms);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_blob(sqlite3_stmt stmt, int index, byte* val, int nSize, IntPtr nTransient);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_blob(sqlite3_stmt stmt, int index, byte* val, int nSize, IntPtr nTransient);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_zeroblob(sqlite3_stmt stmt, int index, int size);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_zeroblob(sqlite3_stmt stmt, int index, int size);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_double(sqlite3_stmt stmt, int index, double val);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_double(sqlite3_stmt stmt, int index, double val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_int(sqlite3_stmt stmt, int index, int val);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_int(sqlite3_stmt stmt, int index, int val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_int64(sqlite3_stmt stmt, int index, long val);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_int64(sqlite3_stmt stmt, int index, long val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_null(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_null(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_text(sqlite3_stmt stmt, int index, byte* val, int nlen, IntPtr pvReserved);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_text(sqlite3_stmt stmt, int index, byte* val, int nlen, IntPtr pvReserved);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_text16(sqlite3_stmt stmt, int index, char* val, int nlen, IntPtr pvReserved);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_text16(sqlite3_stmt stmt, int index, char* val, int nlen, IntPtr pvReserved);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_parameter_count(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_parameter_count(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_bind_parameter_index(sqlite3_stmt stmt, byte* strName);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_bind_parameter_index(sqlite3_stmt stmt, byte* strName);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_column_count(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_column_count(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_data_count(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_data_count(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_step(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_step(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_sql(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_sql(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe double sqlite3_column_double(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial double sqlite3_column_double(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_column_int(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_column_int(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe long sqlite3_column_int64(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial long sqlite3_column_int64(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_column_blob(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_column_blob(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_column_bytes(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_column_bytes(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_column_type(sqlite3_stmt stmt, int index);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_column_type(sqlite3_stmt stmt, int index);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_aggregate_count(IntPtr context);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_aggregate_count(IntPtr context);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_value_blob(IntPtr p);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_value_blob(IntPtr p);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_value_bytes(IntPtr p);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_value_bytes(IntPtr p);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe double sqlite3_value_double(IntPtr p);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial double sqlite3_value_double(IntPtr p);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_value_int(IntPtr p);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_value_int(IntPtr p);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe long sqlite3_value_int64(IntPtr p);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial long sqlite3_value_int64(IntPtr p);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_value_type(IntPtr p);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_value_type(IntPtr p);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_user_data(IntPtr context);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_user_data(IntPtr context);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_blob(IntPtr context, IntPtr val, int nSize, IntPtr pvReserved);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_blob(IntPtr context, IntPtr val, int nSize, IntPtr pvReserved);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_double(IntPtr context, double val);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_double(IntPtr context, double val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_error(IntPtr context, byte* strErr, int nLen);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_error(IntPtr context, byte* strErr, int nLen);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_int(IntPtr context, int val);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_int(IntPtr context, int val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_int64(IntPtr context, long val);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_int64(IntPtr context, long val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_null(IntPtr context);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_null(IntPtr context);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_text(IntPtr context, byte* val, int nLen, IntPtr pvReserved);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_text(IntPtr context, byte* val, int nLen, IntPtr pvReserved);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_zeroblob(IntPtr context, int n);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_zeroblob(IntPtr context, int n);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_error_toobig(IntPtr context);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_error_toobig(IntPtr context);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_error_nomem(IntPtr context);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_error_nomem(IntPtr context);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_result_error_code(IntPtr context, int code);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_result_error_code(IntPtr context, int code);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_aggregate_context(IntPtr context, int nBytes);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_aggregate_context(IntPtr context, int nBytes);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_config_none(int op);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_config_none(int op);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_config_int(int op, int val);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_config_int(int op, int val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_config_int_arm64cc(int op, IntPtr dummy1, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, int val);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_config_int_arm64cc(int op, IntPtr dummy1, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, int val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_config_log(int op, IntPtr func, hook_handle pvUser);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_config_log(int op, IntPtr func, hook_handle pvUser);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_config_log_arm64cc(int op, IntPtr dummy1, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, IntPtr func, hook_handle pvUser);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_config_log_arm64cc(int op, IntPtr dummy1, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, IntPtr func, hook_handle pvUser);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_db_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_db_config_charptr(sqlite3 db, int op, byte* val);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_db_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_db_config_charptr(sqlite3 db, int op, byte* val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_db_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_db_config_charptr_arm64cc(sqlite3 db, int op, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, byte* val);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_db_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_db_config_charptr_arm64cc(sqlite3 db, int op, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, byte* val);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_db_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_db_config_int_outint(sqlite3 db, int op, int val, int* result);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_db_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_db_config_int_outint(sqlite3 db, int op, int val, int* result);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_db_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_db_config_int_outint_arm64cc(sqlite3 db, int op, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, int val, int* result);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_db_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_db_config_int_outint_arm64cc(sqlite3 db, int op, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, int val, int* result);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_db_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_db_config_intptr_int_int(sqlite3 db, int op, IntPtr ptr, int int0, int int1);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_db_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_db_config_intptr_int_int(sqlite3 db, int op, IntPtr ptr, int int0, int int1);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = "sqlite3_db_config", CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_db_config_intptr_int_int_arm64cc(sqlite3 db, int op, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, IntPtr ptr, int int0, int int1);
+		[LibraryImport(SQLITE_DLL, EntryPoint = "sqlite3_db_config"), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_db_config_intptr_int_int_arm64cc(sqlite3 db, int op, IntPtr dummy2, IntPtr dummy3, IntPtr dummy4, IntPtr dummy5, IntPtr dummy6, IntPtr dummy7, IntPtr ptr, int int0, int int1);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_create_collation(sqlite3 db, byte[] strName, int nType, hook_handle pvUser, IntPtr func);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_create_collation(sqlite3 db, byte[] strName, int nType, hook_handle pvUser, IntPtr func);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_update_hook(sqlite3 db, IntPtr func, hook_handle pvUser);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_update_hook(sqlite3 db, IntPtr func, hook_handle pvUser);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_commit_hook(sqlite3 db, IntPtr func, hook_handle pvUser);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_commit_hook(sqlite3 db, IntPtr func, hook_handle pvUser);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_profile(sqlite3 db, IntPtr func, hook_handle pvUser);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_profile(sqlite3 db, IntPtr func, hook_handle pvUser);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_progress_handler(sqlite3 db, int instructions, IntPtr func, hook_handle pvUser);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_progress_handler(sqlite3 db, int instructions, IntPtr func, hook_handle pvUser);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_trace(sqlite3 db, IntPtr func, hook_handle pvUser);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_trace(sqlite3 db, IntPtr func, hook_handle pvUser);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_rollback_hook(sqlite3 db, IntPtr func, hook_handle pvUser);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_rollback_hook(sqlite3 db, IntPtr func, hook_handle pvUser);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_db_handle(IntPtr stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_db_handle(IntPtr stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_next_stmt(sqlite3 db, IntPtr stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_next_stmt(sqlite3 db, IntPtr stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_stmt_isexplain(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_stmt_isexplain(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_stmt_busy(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_stmt_busy(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_stmt_readonly(sqlite3_stmt stmt);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_stmt_readonly(sqlite3_stmt stmt);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_exec(sqlite3 db, byte* strSql, IntPtr cb, hook_handle pvParam, out IntPtr errMsg);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_exec(sqlite3 db, byte* strSql, IntPtr cb, hook_handle pvParam, out IntPtr errMsg);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_get_autocommit(sqlite3 db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_get_autocommit(sqlite3 db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_extended_result_codes(sqlite3 db, int onoff);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_extended_result_codes(sqlite3 db, int onoff);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_errcode(sqlite3 db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_errcode(sqlite3 db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_extended_errcode(sqlite3 db);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_extended_errcode(sqlite3 db);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe byte* sqlite3_errstr(int rc);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial byte* sqlite3_errstr(int rc);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_log(int iErrCode, byte* zFormat);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_log(int iErrCode, byte* zFormat);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_file_control(sqlite3 db, byte[] zDbName, int op, IntPtr pArg);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_file_control(sqlite3 db, byte[] zDbName, int op, IntPtr pArg);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe sqlite3_backup sqlite3_backup_init(sqlite3 destDb, byte* zDestName, sqlite3 sourceDb, byte* zSourceName);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial sqlite3_backup sqlite3_backup_init(sqlite3 destDb, byte* zDestName, sqlite3 sourceDb, byte* zSourceName);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_backup_step(sqlite3_backup backup, int nPage);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_backup_step(sqlite3_backup backup, int nPage);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_backup_remaining(sqlite3_backup backup);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_backup_remaining(sqlite3_backup backup);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_backup_pagecount(sqlite3_backup backup);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_backup_pagecount(sqlite3_backup backup);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_backup_finish(IntPtr backup);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_backup_finish(IntPtr backup);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_snapshot_get(sqlite3 db, byte* schema, out IntPtr snap);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_snapshot_get(sqlite3 db, byte* schema, out IntPtr snap);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_snapshot_open(sqlite3 db, byte* schema, sqlite3_snapshot snap);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_snapshot_open(sqlite3 db, byte* schema, sqlite3_snapshot snap);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_snapshot_recover(sqlite3 db, byte* name);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_snapshot_recover(sqlite3 db, byte* name);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_snapshot_cmp(sqlite3_snapshot p1, sqlite3_snapshot p2);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_snapshot_cmp(sqlite3_snapshot p1, sqlite3_snapshot p2);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe void sqlite3_snapshot_free(IntPtr snap);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial void sqlite3_snapshot_free(IntPtr snap);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_blob_open(sqlite3 db, byte* sdb, byte* table, byte* col, long rowid, int flags, out sqlite3_blob blob);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_blob_open(sqlite3 db, byte* sdb, byte* table, byte* col, long rowid, int flags, out sqlite3_blob blob);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_blob_write(sqlite3_blob blob, byte* b, int n, int offset);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_blob_write(sqlite3_blob blob, byte* b, int n, int offset);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_blob_read(sqlite3_blob blob, byte* b, int n, int offset);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_blob_read(sqlite3_blob blob, byte* b, int n, int offset);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_blob_bytes(sqlite3_blob blob);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_blob_bytes(sqlite3_blob blob);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_blob_reopen(sqlite3_blob blob, long rowid);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_blob_reopen(sqlite3_blob blob, long rowid);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_blob_close(IntPtr blob);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_blob_close(IntPtr blob);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_wal_autocheckpoint(sqlite3 db, int n);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_wal_autocheckpoint(sqlite3 db, int n);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_wal_checkpoint(sqlite3 db, byte* dbName);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_wal_checkpoint(sqlite3 db, byte* dbName);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_wal_checkpoint_v2(sqlite3 db, byte* dbName, int eMode, out int logSize, out int framesCheckPointed);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_wal_checkpoint_v2(sqlite3 db, byte* dbName, int eMode, out int logSize, out int framesCheckPointed);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_set_authorizer(sqlite3 db, IntPtr cb, hook_handle pvUser);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_set_authorizer(sqlite3 db, IntPtr cb, hook_handle pvUser);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_win32_set_directory8(uint directoryType, byte* directoryPath);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_win32_set_directory8(uint directoryType, byte* directoryPath);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_create_function_v2(sqlite3 db, byte[] strName, int nArgs, int nType, IntPtr pvUser, IntPtr func, IntPtr fstep, IntPtr ffinal, IntPtr fdestroy);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_create_function_v2(sqlite3 db, byte[] strName, int nArgs, int nType, IntPtr pvUser, IntPtr func, IntPtr fstep, IntPtr ffinal, IntPtr fdestroy);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_keyword_count();
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_keyword_count();
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_keyword_name(int i, out byte* name, out int length);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_keyword_name(int i, out byte* name, out int length);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe IntPtr sqlite3_serialize(sqlite3 db, byte* schema, out long size, int flags);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial IntPtr sqlite3_serialize(sqlite3 db, byte* schema, out long size, int flags);
 
-		[DllImport(SQLITE_DLL, ExactSpelling=true, CallingConvention = CALLING_CONVENTION)]
-		public static extern unsafe int sqlite3_deserialize(sqlite3 db, byte* schema, IntPtr data, long szDb, long szBuf, int flags);
+		[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+		public static unsafe partial int sqlite3_deserialize(sqlite3 db, byte* schema, IntPtr data, long szDb, long szBuf, int flags);
 
 	}
 
