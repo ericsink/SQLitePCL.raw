@@ -35,20 +35,11 @@ with technical support questions, I may not respond.
 
 # SQLite Builds
 
-For use with SQLitePCLRaw, the nuget package `SourceGear.sqlite3` contains 
+For use with SQLitePCLRaw, the nuget package `SQLite` is published on nuget.org
+and contains 
 builds of the native SQLite code library for most platforms, and with the 
-most commonly used features enabled.  The version of this package available
-publicly on nuget.org is updated periodically but may not always contain 
-the latest version of SQLite.
-
-SourceGear operates a paid service at nuget.sourcegear.com
-which provides various native SQLite builds which are
-updated immediately after each SQLite release.  These include regular
-SQLite builds, or various options with encryption support.  We can also provide
-custom configurations.
-
-If you are interested in SourceGear's SQLite build service, please
-contact me for a price quote.
+most commonly used features enabled.  We update this package shortly after
+each SQLite release.
 
 # Encryption
 
@@ -58,24 +49,15 @@ My recommended solution for encryption support is the SQLite Encryption Extensio
 
 https://sqlite.org/com/see.html
 
-The SEE is not open source -- a paid license is required.  SourceGear's SQLite build service
-provides SEE builds in the form of nuget packages.
+The SEE is not open source -- a paid license is required.  SourceGear
+provides SEE builds in the form of nuget packages called `SQLite.Encrypted`.
+See https://sqlite.sourcegear.com for more information.
 
-The recommended way to use a crypto-enabled SQLite build is to name the shared library `e_sqlite3` and use the `SQLitePCLRaw.config.e_sqlite3` package.
-Using this approach, you can use open source alternatives to SEE, including:
+It is possible to use SQLitePCLRaw with other implementations of
+encryption for SQLite, including:
 
 - SQLCipher (builds available for purchase from Zetetic)
-- SQLite3 Multiple Ciphers (maintained by @utelle, builds available in SourceGear's SQLite build service)
-
-# How you can support this project
-
-If you are not a SourceGear customer and would like support this open 
-source project for the benefit of the .NET community, you can do so 
-through GitHub Sponsors:
-
-https://github.com/sponsors/ericsink
-
-Any amount is accepted and appreciated.
+- SQLite3 Multiple Ciphers (maintained by @utelle)
 
 # The structure of these packages
 
@@ -164,7 +146,7 @@ recent builds of Windows.
 instead of DllImport attributes.  This can be used to support
 advanced use cases.
 
-# SourceGear.sqlite3
+# Native SQLite builds
 
 A provider is the bridge between the core assembly and the native
 code, but the provider does not contain the native code itself.
@@ -177,7 +159,7 @@ But in cases where the app is going to be bundling the native
 code library, those bits need to make it into your build output
 somehow.
 
-For the convenience of developers using SQLitePCLRaw, the `SourceGear.sqlite3` 
+The `SQLite`nuget
 package contains builds of the native SQLite code for several platforms.
 The build configuration is the same for every platform, and includes
 full-text-search.  
@@ -192,7 +174,7 @@ packages:
 
 And in many cases, you also need a package containing the native SQLite library itself.  For example:
 
-- SourceGear.sqlite3
+- SQLite
 
 Then, in your platform-specific code, you need to call:
 
@@ -221,13 +203,13 @@ do that, because there are multiple possibilities, and it wants to defer
 the choice until later.
 
 If you want to use a plain SQLite library with the most commonly used
-features, just add the "SourceGear.sqlite3" package.
+features, just add the "SQLite" package.
 
 For backward compatibility with previous releases, the SQLitePCLRaw.bundle_e_sqlite3
 package continues to be available, but all it does is bring in two dependencies:
 
 - SQLitePCLRaw.config.e_sqlite3
-- SourceGear.sqlite3
+- SQLite
 
 ## How do I build SQLitePCLRaw?
 
