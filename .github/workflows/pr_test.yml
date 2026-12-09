@@ -1,0 +1,31 @@
+name: pr_test
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 0
+        path: "SQLitePCL.raw"
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+    - name: Install T4
+      run: dotnet tool install --global dotnet-t4
+    - name: Build
+      run: |
+        cd SQLitePCL.raw/build
+        dotnet run
+
