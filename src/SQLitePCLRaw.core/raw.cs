@@ -27,6 +27,7 @@ namespace SQLitePCL
 {
     using System;
     using System.Collections.Generic;
+    using System.Diagnostics.CodeAnalysis;
     using System.Runtime.InteropServices;
     using System.Text;
 
@@ -72,9 +73,17 @@ namespace SQLitePCL
         {
             get
             {
-                if (_imp == null) throw new Exception("You need to call SQLitePCL.raw.SetProvider().  If you are using a bundle package, this is done by calling SQLitePCL.Batteries.Init().");
+                if (_imp == null) ThrowNoProvider();
                 return _imp;
             }
+        }
+
+#if NET8_0_OR_GREATER
+        [DoesNotReturn]
+#endif
+        private static void ThrowNoProvider()
+        {
+            throw new Exception("You need to call SQLitePCL.raw.SetProvider().  If you are using a bundle package, this is done by calling SQLitePCL.Batteries.Init().");
         }
 
         static public string GetNativeLibraryName()
