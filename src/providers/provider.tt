@@ -37,6 +37,7 @@
 	if (
 		(KIND == "dynamic")
 		|| (KIND == "dllimport")
+		|| (KIND == "libraryimport")
 		)
 	{
 	}
@@ -72,7 +73,7 @@ namespace SQLitePCL
 	using System.Text;
 
 	[Preserve(AllMembers = true)]
-    public sealed class SQLite3Provider_<#= NAME #> : ISQLite3Provider, ISQLite3ProviderFunctionPointers
+    public sealed <#= KIND == "libraryimport" ? "partial " : "" #>class SQLite3Provider_<#= NAME #> : ISQLite3Provider, ISQLite3ProviderFunctionPointers
     {
 		const CallingConvention CALLING_CONVENTION = CallingConvention.<#= CONV #>;
 
@@ -96,7 +97,7 @@ namespace SQLitePCL
         }
 <#
 	}
-    else if (KIND == "dllimport")
+    else if (KIND == "dllimport" || KIND == "libraryimport")
     {
 #>
         string ISQLite3Provider.GetNativeLibraryName()
@@ -1875,14 +1876,14 @@ namespace SQLitePCL
             }
         }
 
-	static class NativeMethods
+	static <#= KIND == "libraryimport" ? "partial " : "" #>class NativeMethods
 	{
 <#
 	if (KIND == "dynamic")
 	{
 		write_dynamic_load_stuff();
 	}
-	else if (KIND == "dllimport")
+	else if (KIND == "dllimport" || KIND == "libraryimport")
 	{
 #>
         private const string SQLITE_DLL = "<#= NAME_FOR_DLLIMPORT #>";
@@ -3506,6 +3507,18 @@ namespace SQLitePCL
                     else
                     {
                         attr = $"[DllImport(SQLITE_DLL, ExactSpelling=true, EntryPoint = \"{f.entry}\", CallingConvention = CALLING_CONVENTION)]";
+                    }
+                }
+                else if (k == "libraryimport")
+                {
+                    front = "public static unsafe partial";
+                    if (f.entry == null)
+                    {
+                        attr = $"[LibraryImport(SQLITE_DLL), UnmanagedCallConv(CallConvs = new[] {{ typeof(CallConv{CONV}) }})]";
+                    }
+                    else
+                    {
+                        attr = $"[LibraryImport(SQLITE_DLL, EntryPoint = \"{f.entry}\"), UnmanagedCallConv(CallConvs = new[] {{ typeof(CallConv{CONV}) }})]";
                     }
                 }
                 else
